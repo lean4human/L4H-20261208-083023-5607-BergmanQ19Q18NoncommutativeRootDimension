@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a finite-dimensional nilpotent associative algebra over an algebraically closed field $F$. The multiplication may be noncommutative, and a multiplicative identity is optional.",
+      "id": "field-and-algebra",
+      "lean_fragment": "  ∀ (F R : Type*) [Field F] [IsAlgClosed F]\n    [NonUnitalRing R] [Module F R] [SMulCommClass F R R] [IsScalarTower F R R]\n    [FiniteDimensional F R],\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means that there is a single integer $d\\ge 1$ such that $a_1\\cdots a_d=0$ for every choice of $a_1,\\ldots,a_d\\in R$.",
+      "id": "uniform-nilpotence",
+      "lean_fragment": "    (∃ k : ℕ, BergmanQ19Q18.algebraPower (F := F) (R := R) k = ⊥) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U\\subseteq R$ be an $F$-linear subspace and let $1\\le m\\le n$ be integers.",
+      "id": "subspace-and-positive-exponents",
+      "lean_fragment": "    ∀ (U : Submodule F R) (m n : ℕ), 1 ≤ m → m ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every nonzero $u\\in U$ there exists an $r\\in R$ such that\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$",
+      "id": "one-root-witness",
+      "lean_fragment": "      (∀ u ∈ U, u ≠ 0 → ∃ r : R,\n        BergmanQ19Q18.powSucc r (m - 1) = u ∧\n        BergmanQ19Q18.powSucc r (n - 1) ≠ 0) →\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\dim_F R\\ge n\\,\\dim_F U$ hold?",
+      "id": "dimension-bound",
+      "lean_fragment": "      n * Module.finrank F U ≤ Module.finrank F R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-138c8c1e2b413590ef380f8b375dd99e482d02df",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the affirmative assertion, retaining algebraic closedness, a single root witness for each nonzero vector, and the bound n dim_F U ≤ dim_F R.",
+      "credit": "George M. Bergman posed both questions in arXiv:1206.0326v1 (1 June 2012). They appear in §4, pp. 7–8 of v2 (2 January 2013) and in the author’s final preprint for Contemporary Mathematics 609 (2014), pp. 1–17. The truncated polynomial algebra is Bergman’s affirmative special case.",
+      "motivation": "Bergman interpolates between a subspace of elements with nonvanishing n-th powers and a subspace whose elements are n-th powers. Question 19 asks whether the dimension bound persists for associative algebras with possibly noncommutative multiplication.",
+      "statement": "Let $R$ be a finite-dimensional nilpotent associative algebra over an algebraically closed field $F$. The multiplication may be noncommutative, and a multiplicative identity is optional. Let $U\\subseteq R$ be an $F$-linear subspace and let $1\\le m\\le n$ be integers. Suppose that for every nonzero $u\\in U$ there exists an $r\\in R$ such that\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\nMust $\\dim_F R\\ge n\\,\\dim_F U$ hold?",
+      "title": "Bergman’s Question 19 on the dimension bound for subspaces with roots without commutativity (Question 18 branch)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化肯定命题，保留代数闭性，要求每个非零向量的同一个幂根满足两条幂条件，并给出维数界 n dim_F U ≤ dim_F R。",
+      "credit": "George M. Bergman 在 2012 年 6 月 1 日的 arXiv:1206.0326v1 提出两问。2013 年 1 月 2 日的 v2 第 4 节第 7–8 页及 2014 年《Contemporary Mathematics》第 609 卷的作者终稿均载有两问。截断多项式代数的肯定特例由 Bergman 给出。",
+      "motivation": "Bergman 将非零元素的 n 次幂均非零的子空间，以及每个元素都是 n 次幂的子空间，推广为同一个维数问题。问题 19 询问该维数界对乘法可以不交换的结合代数是否仍成立。",
+      "statement": "设 $R$ 是代数闭域 $F$ 上的有限维幂零结合代数。乘法可以不交换，也可以没有单位元。设 $U\\subseteq R$ 为 $F$-线性子空间，$m,n$ 为满足 $1\\le m\\le n$ 的整数。假设对每个非零 $u\\in U$，都存在 $r\\in R$ 同时满足\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\n是否必有 $\\dim_F R\\ge n\\,\\dim_F U$？",
+      "title": "Bergman 问题 19（问题 18 的非交换分支）的幂根子空间维数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083023-5607-BergmanQ19Q18NoncommutativeRootDimension",
+  "review_scope": {
+    "boundary_cases": "The exponents are positive. U may be zero. The m = 1 and m = n instances recover the noncommutative Questions 16 and 17, with 0 as a root of 0 when needed.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition is n dim_F U ≤ dim_F R.",
+      "correspondence": "The power index k represents k+1. Separate witnesses are allowed for different u. The conjunction requires the same witness for both powers of each u. The two scalar compatibility classes give linearity in each factor.",
+      "definitions": "The algebra is an associative ring with scalar-bilinear multiplication. Iterated spans represent uniform product nilpotence. Positive powers use multiplication alone.",
+      "hypotheses": "An algebraically closed base field, a finite-dimensional nilpotent associative algebra, a linear subspace U and 1 ≤ m ≤ n. Every nonzero u in U has an m-th root whose n-th power is nonzero.",
+      "reviewer": "site-review-g7henJHJtv_cOgYX85q_HjvzS6FcapWPXFt44bM2OEo",
+      "scope": "The Question 18 branch of Question 19 with only commutativity removed. The original commutative Question 18, noncommutative Questions 16 and 17 endpoints and base-field relaxation are separately identified.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Question 19 on p. 8 applied to Question 18 on p. 7. See Conventions 2 on p. 2."
+    },
+    "dependencies": "Bergman’s Conventions 2, Questions 18 and 19, Mathlib’s NonUnitalRing and bilinear multiplication, and finite-dimensional module theory.",
+    "domains": "The target is universe-polymorphic over F and R and admits any characteristic. It uses Type-level carriers and F-linear subspaces.",
+    "nonvacuity": "In the complex strictly upper triangular three-by-three matrix algebra, take U = ℂ E₁₃ and m = n = 2. For λ ≠ 0 the element λE₁₂ + E₂₃ squares to λE₁₃. The ambient dimension is three, and products of length three vanish.",
+    "preparer": "site-publication-138c8c1e2b413590ef380f8b375dd99e482d02df",
+    "reviewer": "site-review-g7henJHJtv_cOgYX85q_HjvzS6FcapWPXFt44bM2OEo",
+    "source_sha256": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3",
+    "target_digest": "f613bad53374fe9f452ed462d963ed3b61421510520adfd5f86e0cda1aa4a785"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, p. 8, Question 19, dropping commutativity from Question 18 on p. 7. See Conventions 2 on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Bergman posed Questions 18 and 19 and verified the bound for the algebra of polynomials with zero constant term modulo $x^{N+1}$ following Question 18.",
+    "revision": "138c8c1e2b413590ef380f8b375dd99e482d02df",
+    "sha256": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3"
+  },
+  "source_digest": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3",
+  "sources": {
+    "README.md": {
+      "sha256": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- `powSucc x k` is the product of `k + 1` copies of `x`. -/\ndef BergmanQ19Q18.powSucc {R : Type*} [Mul R] (x : R) : ℕ → R\n  | 0 => x\n  | k + 1 => BergmanQ19Q18.powSucc x k * x\n\n/-- The subspace spanned by all ordered products of `k + 1` elements of `R`. -/\ndef BergmanQ19Q18.algebraPower {F R : Type*} [Field F] [NonUnitalRing R]\n    [Module F R] [SMulCommClass F R R] [IsScalarTower F R R] : ℕ → Submodule F R\n  | 0 => ⊤\n  | k + 1 => Submodule.map₂ (LinearMap.mul F R) (BergmanQ19Q18.algebraPower k) ⊤\n\n/-- Bergman's Question 19 for Question 18 with commutativity dropped. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F R : Type*) [Field F] [IsAlgClosed F]\n    [NonUnitalRing R] [Module F R] [SMulCommClass F R R] [IsScalarTower F R R]\n    [FiniteDimensional F R],\n    (∃ k : ℕ, BergmanQ19Q18.algebraPower (F := F) (R := R) k = ⊥) →\n    ∀ (U : Submodule F R) (m n : ℕ), 1 ≤ m → m ≤ n →\n      (∀ u ∈ U, u ≠ 0 → ∃ r : R,\n        BergmanQ19Q18.powSucc r (m - 1) = u ∧\n        BergmanQ19Q18.powSucc r (n - 1) ≠ 0) →\n      n * Module.finrank F U ≤ Module.finrank F R\n",
+    "state": "preparing",
+    "target_digest": "f613bad53374fe9f452ed462d963ed3b61421510520adfd5f86e0cda1aa4a785"
+  },
+  "target_id": "proposition"
+}

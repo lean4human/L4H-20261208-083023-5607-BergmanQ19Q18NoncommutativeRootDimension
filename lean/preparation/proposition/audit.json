@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero algebra is allowed. Any algebra with a multiplicative identity can be viewed with its nonunital operations. A nonzero nilpotent algebra has no identity.",
+      "clause": "field-and-algebra",
+      "conclusion": "The dimension question holds universally over the indicated algebras if the proposition is true.",
+      "definitions": "NonUnitalRing supplies associative multiplication, both distributive laws and zero absorption. Module, SMulCommClass and IsScalarTower express the vector-space and scalar-bilinearity laws.",
+      "dependencies": "Conventions 2 on v2 p. 2 and Questions 18 and 19 on pp. 7–8. Lean uses the Mathlib algebra and module classes.",
+      "hypotheses": "IsAlgClosed retains algebraic closedness in all characteristics. FiniteDimensional F R is finite dimension over the same field F.",
+      "nonvacuity": "The strictly upper triangular 3 by 3 complex matrices form a noncommutative example in the quantified class.",
+      "quantifiers": "The proposition ranges over the base field and the carrier of the algebra with the indicated structures.",
+      "scope_and_credit": "George M. Bergman posed this branch in arXiv:1206.0326v1 on 1 June 2012. The fixed v2 dated 2 January 2013 retains this branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 corresponds to d = 1 and gives the zero algebra. Neither the definition nor the question uses products with zero factors.",
+      "clause": "uniform-nilpotence",
+      "conclusion": "This gives the nilpotence hypothesis of the dimension assertion.",
+      "definitions": "algebraPower starts at the whole space. Applying Submodule.map₂ to bilinear multiplication and the preceding span appends a factor on the right. Induction identifies the result with the span of all ordered products of length k+1.",
+      "dependencies": "Bergman’s Conventions 2 and Mathlib Submodule.map₂_span_span. The identification with the ordered-product span also elaborates locally in VerifyTarget.lean.",
+      "hypotheses": "The equality to the bottom submodule is equivalent to vanishing of every such product.",
+      "nonvacuity": "Every product of three strictly upper triangular 3 by 3 matrices vanishes, and some products of two do not.",
+      "quantifiers": "There exists one k for R, valid for every ordered product of k+1 factors.",
+      "scope_and_credit": "This is nilpotence for associative algebras in Bergman’s Question 18 as used in Question 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "U = {0}, m = 1 and m = n are allowed. The inequalities exclude n = 0.",
+      "clause": "subspace-and-positive-exponents",
+      "conclusion": "The final bound uses this U and the upper exponent n.",
+      "definitions": "Submodule F R is an F-linear subspace. Natural numbers subject to these inequalities represent exactly the positive integer exponents.",
+      "dependencies": "Question 18 and Mathlib Submodule.",
+      "hypotheses": "There is no multiplicative closure requirement on U.",
+      "nonvacuity": "In strictly upper triangular complex 3 by 3 matrices, the line spanned by E₁₃ consists of squares, using λE₁₂ + E₂₃ for λE₁₃.",
+      "quantifiers": "For every linear subspace U and all natural m and n with 1 ≤ m ≤ n.",
+      "scope_and_credit": "The cases m = 1 and m = n are the Questions 16 and 17 endpoints, respectively, with the matching commutativity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1 the witness is u. For m = n, equality to nonzero u supplies nonvanishing. The missing root for zero in the all-elements formulation is supplied by zero.",
+      "clause": "one-root-witness",
+      "conclusion": "The root-witness hypothesis is the premise of the dimension bound.",
+      "definitions": "powSucc r k multiplies k+1 copies of r. At each positive exponent e, e-1 gives the intended power.",
+      "dependencies": "Bergman’s Question 18 plus the commutativity relaxation in Question 19. Both endpoint equivalences were checked against the fixed Lean file.",
+      "hypotheses": "The equality at m and the nonvanishing at n apply to the same r.",
+      "nonvacuity": "Every nonzero element λE₁₃ has a square root λE₁₂ + E₂₃ in the strictly upper triangular complex 3 by 3 matrices.",
+      "quantifiers": "For each nonzero u in U there exists one r, possibly depending on u.",
+      "scope_and_credit": "The v2 parenthesis in Question 19 also poses a separate version over other base fields using a representative of each line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For U = {0} the bound is immediate. For m = n = 1 it is the subspace dimension inequality.",
+      "clause": "dimension-bound",
+      "conclusion": "The positive proposition is n times the dimension of U at most the dimension of R.",
+      "definitions": "Module.finrank is vector-space dimension over F here. U inherits finite dimensionality from R.",
+      "dependencies": "Question 18 p. 7, Question 19 p. 8 and Conventions 2 p. 2 of arXiv:1206.0326v2.",
+      "hypotheses": "The bound uses the hypotheses on the same subspace and the same exponents.",
+      "nonvacuity": "With U the complex E₁₃ line and m = n = 2 as above, the comparison is 2 ≤ 3.",
+      "quantifiers": "For each admissible F, R, U, m and n satisfying the prior hypotheses.",
+      "scope_and_credit": "Bergman gives a written affirmative case for the nonunital truncated polynomial algebra after Question 18. The full noncommutative assertion remains unverified in the reviewed evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf478fbed890ede2f975f1db00f121520a3eea421702390b86d4f7ec2902c83a",
+  "repository": "lean4human/L4H-20261208-083023-5607-BergmanQ19Q18NoncommutativeRootDimension",
+  "reviewer_operation": "site-review-g7henJHJtv_cOgYX85q_HjvzS6FcapWPXFt44bM2OEo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reading Question 19 with Question 18 and Conventions 2 fixes every hypothesis and the dimension conclusion. Dropping commutativity changes the ring class alone. The numbered Question 19 clause and the following parenthetical distinguish the field relaxation. The frozen manuscript, bilingual publication statements, and official Lean bytes agree with the original submission. The fixed source poses this branch as a question and proves the dimension bound only in the cited truncated polynomial example. The checked nearby counterexamples concern different hypotheses or conclusions.",
+  "source_digest": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3",
+  "target_id": "proposition"
+}
