@@ -24,6 +24,30 @@
           "value": "这一维数界统一了 $m=1$ 时子空间中非零元素的幂不消失和 $m=n$ 时子空间包含于幂像的两种情形。它询问在乘法可以不交换的结合代数中，同一个维数估计能否涵盖这两个端点及中间的指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponents are positive. U may be zero. The m = 1 and m = n instances recover the noncommutative Questions 16 and 17, with 0 as a root of 0 when needed.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition is n dim_F U ≤ dim_F R.",
+          "correspondence": "The power index k represents k+1. Separate witnesses are allowed for different u. The conjunction requires the same witness for both powers of each u. The two scalar compatibility classes give linearity in each factor.",
+          "definitions": "The algebra is an associative ring with scalar-bilinear multiplication. Iterated spans represent uniform product nilpotence. Positive powers use multiplication alone.",
+          "hypotheses": "An algebraically closed base field, a finite-dimensional nilpotent associative algebra, a linear subspace U and 1 ≤ m ≤ n. Every nonzero u in U has an m-th root whose n-th power is nonzero.",
+          "reviewer": "site-review-g7henJHJtv_cOgYX85q_HjvzS6FcapWPXFt44bM2OEo",
+          "scope": "The Question 18 branch of Question 19 with only commutativity removed. The original commutative Question 18, noncommutative Questions 16 and 17 endpoints and base-field relaxation are separately identified.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Question 19 on p. 8 applied to Question 18 on p. 7. See Conventions 2 on p. 2."
+        },
+        "dependencies": "Bergman’s Conventions 2, Questions 18 and 19, Mathlib’s NonUnitalRing and bilinear multiplication, and finite-dimensional module theory.",
+        "domains": "The target is universe-polymorphic over F and R and admits any characteristic. It uses Type-level carriers and F-linear subspaces.",
+        "evidence": {
+          "audit_sha256": "158ef23b5d92d9cd5f4bd3a55b58329f4fbb94d4c3111bfb8376166082ebd12c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf478fbed890ede2f975f1db00f121520a3eea421702390b86d4f7ec2902c83a"
+        },
+        "nonvacuity": "In the complex strictly upper triangular three-by-three matrix algebra, take U = ℂ E₁₃ and m = n = 2. For λ ≠ 0 the element λE₁₂ + E₂₃ squares to λE₁₃. The ambient dimension is three, and products of length three vanish.",
+        "preparer": "site-publication-138c8c1e2b413590ef380f8b375dd99e482d02df",
+        "reviewer": "site-review-g7henJHJtv_cOgYX85q_HjvzS6FcapWPXFt44bM2OEo",
+        "source_sha256": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3",
+        "target_digest": "f613bad53374fe9f452ed462d963ed3b61421510520adfd5f86e0cda1aa4a785"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "138c8c1e2b413590ef380f8b375dd99e482d02df",
         "sha256": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f613bad53374fe9f452ed462d963ed3b61421510520adfd5f86e0cda1aa4a785"
     }
   }
