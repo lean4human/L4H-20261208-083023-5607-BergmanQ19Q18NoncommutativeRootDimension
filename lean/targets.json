@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083023-5607-BergmanQ19Q18NoncommutativeRootDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a finite-dimensional nilpotent associative algebra over an algebraically closed field $F$. The multiplication may be noncommutative, and a multiplicative identity is optional. Let $U\\subseteq R$ be an $F$-linear subspace and let $1\\le m\\le n$ be integers. Suppose that for every nonzero $u\\in U$ there exists an $r\\in R$ such that\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\nMust $\\dim_F R\\ge n\\,\\dim_F U$ hold?",
+          "title": "Bergman’s Question 19 on the dimension bound for subspaces with roots without commutativity (Question 18 branch)",
+          "value": "The bound unifies the cases $m=1$ (nonvanishing powers on a subspace) and $m=n$ (a subspace of powers). It asks whether one dimension estimate covers both cases and the intermediate exponents in associative algebras with possibly noncommutative multiplication."
+        },
+        "zh": {
+          "statement": "设 $R$ 是代数闭域 $F$ 上的有限维幂零结合代数。乘法可以不交换，也可以没有单位元。设 $U\\subseteq R$ 为 $F$-线性子空间，$m,n$ 为满足 $1\\le m\\le n$ 的整数。假设对每个非零 $u\\in U$，都存在 $r\\in R$ 同时满足\n$$\nr^m=u,\\qquad r^n\\ne 0.\n$$\n\n是否必有 $\\dim_F R\\ge n\\,\\dim_F U$？",
+          "title": "Bergman 问题 19（问题 18 的非交换分支）的幂根子空间维数界",
+          "value": "这一维数界统一了 $m=1$ 时子空间中非零元素的幂不消失和 $m=n$ 时子空间包含于幂像的两种情形。它询问在乘法可以不交换的结合代数中，同一个维数估计能否涵盖这两个端点及中间的指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §4, p. 8, Question 19, dropping commutativity from Question 18 on p. 7. See Conventions 2 on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Bergman posed Questions 18 and 19 and verified the bound for the algebra of polynomials with zero constant term modulo $x^{N+1}$ following Question 18.",
+        "revision": "138c8c1e2b413590ef380f8b375dd99e482d02df",
+        "sha256": "eb62476a42c2841c408aeb6e33f43efc61178ee0c356a5591838dc570d39f2e3"
+      },
+      "state": "preparing",
+      "target_digest": "f613bad53374fe9f452ed462d963ed3b61421510520adfd5f86e0cda1aa4a785"
+    }
+  }
 }
